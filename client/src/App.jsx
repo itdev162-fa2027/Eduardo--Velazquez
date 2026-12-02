@@ -4,6 +4,8 @@ import ProductList from "./components/ProductList";
 import ProductDetail from "./components/ProductDetail";
 import CartButton from "./components/Cart/CartButton";
 import Cart from "./components/Cart/Cart";
+import Checkout from "./components/Checkout/Checkout";
+import OrderSuccess from "./components/Checkout/OrderSuccess";
 import "./App.css";
 
 function App() {
@@ -71,7 +73,11 @@ function App() {
 
   function getCartTotal() {
     return cartItems.reduce((total, { product, quantity }) => {
-      const price = product.isOnSale ? product.salePrice : product.price;
+      const price =
+        product.isOnSale && product.salePrice != null
+          ? product.salePrice
+          : product.price;
+
       return total + price * quantity;
     }, 0);
   }
@@ -99,10 +105,24 @@ function App() {
         <main className="app-main">
           <Routes>
             <Route path="/" element={<ProductList />} />
+
             <Route
               path="/products/:id"
               element={<ProductDetail addToCart={addToCart} />}
             />
+
+            <Route
+              path="/checkout"
+              element={
+                <Checkout
+                  cartItems={cartItems}
+                  cartTotal={total}
+                  clearCart={clearCart}
+                />
+              }
+            />
+
+            <Route path="/order/success" element={<OrderSuccess />} />
           </Routes>
         </main>
 
