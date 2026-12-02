@@ -19,3 +19,18 @@ export const getProductById = async (id) => {
 
   return await response.json();
 };
+export async function searchProducts(searchTerm) {
+  const term = searchTerm.trim();
+
+  const url = term
+    ? `${API_BASE_URL}/products/search?name=${encodeURIComponent(term)}`
+    : `${API_BASE_URL}/products`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Failed to search products");
+  }
+
+  return response.json();
+}
