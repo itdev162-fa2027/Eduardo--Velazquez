@@ -1,6 +1,12 @@
 using Persistence;
+using Stripe;
+
+ 
 
 var builder = WebApplication.CreateBuilder(args);
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
+
+
 
 builder.Services.AddCors(options =>
 {
@@ -13,7 +19,7 @@ builder.Services.AddCors(options =>
 });
 
 
-
+       
 
 
 builder.Services.AddControllers()
